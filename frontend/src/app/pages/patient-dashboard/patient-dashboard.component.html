@@ -1,0 +1,64 @@
+<div class="background"></div>
+<div class="patient-dashboard-page">
+  <div class="patient-dashboard">
+  <div class="header">
+    <h2>Bem-vindo(a), {{ nome }}! Saldo de Pontos: {{ pontos }} pts</h2>
+    <div class="actions">
+      <button (click)="comprarPontos()">Comprar Pontos</button>
+      <button (click)="agendarConsulta()">Agendar Consulta</button>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <h3>Meus Agendamentos</h3>
+
+  <div class="filters">
+    <button (click)="alterarFiltro('futuros')" [class.active]="filtro === 'futuros'">
+      Futuros
+    </button>
+    <button
+      (click)="alterarFiltro('realizados')"
+      [class.active]="filtro === 'realizados'"
+    >
+      Realizados
+    </button>
+    <button
+      (click)="alterarFiltro('cancelados')"
+      [class.active]="filtro === 'cancelados'"
+    >
+      Cancelados
+    </button>
+    <button class="hist" (click)="verHistoricoPontos()">
+      Histórico de Pontos
+    </button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Especialidade</th>
+        <th>Médico</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of agendamentosFiltrados">
+        <td>{{ a.dataHora | date:'dd/MM/yyyy' }}</td>
+        <td>{{ a.especialidade }}</td>
+        <td>{{ a.medico }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+          <button *ngIf="a.status === 'CRIADO'" (click)="cancelarAgendamento(a)">Cancelar</button>
+          <button *ngIf="a.status === 'CRIADO'" (click)="fazerCheckin(a)">Check-in</button>
+        </td>
+      </tr>
+      <tr *ngIf="agendamentosFiltrados.length === 0">
+        <td colspan="5" style="text-align: center; padding: 20px;">
+          Nenhum agendamento encontrado para este filtro.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
